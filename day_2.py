@@ -1,3 +1,4 @@
+from collections.abc import Iterator
 from enum import Enum
 from itertools import cycle
 from pathlib import Path
@@ -12,11 +13,11 @@ class Waypoints(Enum):
     VIOLET = "v"
 
 
-def parse_waypoints(values: str):
+def parse_waypoints(values: str) -> Iterator[str]:
     yield from values
 
 
-def cycle_waypoints():
+def cycle_waypoints() -> Iterator[tuple[int, Waypoints]]:
     yield from enumerate(cycle(Waypoints))
 
 
